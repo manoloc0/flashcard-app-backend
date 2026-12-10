@@ -2,11 +2,14 @@ package com.tylercadenas.springboot.tutorial.controller;
 
 import com.tylercadenas.springboot.tutorial.entity.Flashcard;
 import com.tylercadenas.springboot.tutorial.service.FlashcardService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
+@CrossOrigin
 @RestController
 public class FlashcardController {
 
@@ -15,6 +18,9 @@ public class FlashcardController {
 
     @PostMapping("/flashcards")
     public Flashcard saveFlashcard(@RequestBody Flashcard flashcard) { // @RequestBody: Spring says "You'll receive a JSON in the HTTP request body; convert that to a Flashcard object. Spring takes care of everything for you.
+        log.info("Saving question...");
+        log.info("Question: {}", flashcard.getQuestion());
+        log.info("Answer: {}", flashcard.getAnswer());
         return flashcardService.saveFlashcard(flashcard);
     }
 
