@@ -12,5 +12,7 @@ public interface FlashcardService {
 
     public Flashcard fetchFlashcardById(Long id);
 
-    Flashcard updateFlashcard(Long id, Flashcard flashcard);
+    public void deleteAllFlashcardsById(List<Long> id);
+
+    Flashcard updateFlashcard(Flashcard flashcard);
 }

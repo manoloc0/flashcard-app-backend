@@ -20,6 +20,11 @@ public class FlashcardServiceImpl implements FlashcardService {
     }
 
     @Override
+    public void deleteAllFlashcardsById(List<Long> ids) {
+        flashcardRepository.deleteAllById(ids);
+    }
+
+    @Override
     public List<Flashcard> fetchFlashcardList() {
         return flashcardRepository.findAll();
     }
@@ -30,15 +35,7 @@ public class FlashcardServiceImpl implements FlashcardService {
     }
 
     @Override
-    public Flashcard updateFlashcard(Long id, Flashcard newFlashcard) {
-        Flashcard flashcardDB = flashcardRepository.findById(id).get();
-
-        if(Objects.nonNull(newFlashcard.getAnswer()) &&
-                !"".equalsIgnoreCase(newFlashcard.getAnswer())) flashcardDB.setAnswer(newFlashcard.getAnswer());
-
-        if(Objects.nonNull(newFlashcard.getQuestion()) &&
-        !"".equalsIgnoreCase(newFlashcard.getQuestion())) flashcardDB.setQuestion(newFlashcard.getQuestion());
-
-        return flashcardRepository.save(flashcardDB);
+    public Flashcard updateFlashcard(Flashcard flashcard) {
+        return flashcardRepository.save(flashcard);
     }
 }

@@ -12,7 +12,7 @@ public class Flashcard {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long flashcardId;
+    private Long id;
     private String question;
     private String answer;
 

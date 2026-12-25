@@ -34,10 +34,15 @@ public class FlashcardController {
         return flashcardService.fetchFlashcardById(id);
     }
 
-    @PutMapping("/flashcards/{id}")
-    public Flashcard updateFlashcard(@PathVariable("id") Long id,
+    @PutMapping("/flashcards/update")
+    public Flashcard updateFlashcard(
                                        @RequestBody Flashcard flashcard) {
-        return flashcardService.updateFlashcard(id, flashcard);
+        return flashcardService.updateFlashcard(flashcard);
+    }
+
+    @PutMapping("/flashcards/delete")
+    public void deleteFlashcard(@RequestBody List<Long> ids) {
+        flashcardService.deleteAllFlashcardsById(ids);
     }
 
 }
